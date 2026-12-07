@@ -258,6 +258,28 @@
       border-color: var(--primary);
     }
 
+    .submit-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .submit-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .btn-submit-form {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    .btn-submit-form:hover {
+      background: #115e59;
+    }
+
     .result-box {
       display: none;
       margin-top: 16px;
@@ -418,6 +440,13 @@
         <div id="statusText" class="status-ok"></div>
         <a id="resultLink" class="result-url" href="#" target="_blank" rel="noopener noreferrer"></a>
       </div>
+
+      <div class="submit-section">
+        <div class="submit-label">Sau khi chấm điểm xong, vui lòng nộp lại bảng điểm tại đây:</div>
+        <a id="btnSubmitForm" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-submit-form">
+          <span>📤</span> Nộp bảng điểm sau khi chấm
+        </a>
+      </div>
     </section>
 
     <footer class="footer">
@@ -431,6 +460,7 @@
     // CẤU HÌNH THƯ MỤC GOOGLE DRIVE GỐC
     // =========================================================================
     const ROOT_FOLDER_ID = "1EpKKOWU3aEmyXth6AZOaiHXo6zjuA68k";
+    const SUBMIT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc3J8hBmhTNQ6ukQkcgltQWLjO5ifE9qmRQRsVkSQ0ZhqBEUg/viewform";
     const AGU_DOMAIN = "agu.edu.vn";
 
     // (Tùy chọn) Ánh xạ trực tiếp Mã GV -> ID thư mục con
@@ -453,6 +483,7 @@
     const resultLink = document.getElementById("resultLink");
     const btnCopy = document.getElementById("btnCopy");
     const btnRootFolder = document.getElementById("btnRootFolder");
+    const btnSubmitForm = document.getElementById("btnSubmitForm");
 
     const STORAGE_KEY = "agu_bangdiem_prefs_v1";
 
@@ -510,6 +541,7 @@
     function updateRootFolderHref() {
       const rootUrl = `https://drive.google.com/drive/folders/${ROOT_FOLDER_ID}`;
       btnRootFolder.href = wrapWithAguAccount(rootUrl);
+      btnSubmitForm.href = wrapWithAguAccount(SUBMIT_FORM_URL);
     }
 
     function validateCode() {
